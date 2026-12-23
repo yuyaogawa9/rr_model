@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rr_model"
-version = "1.1.0"
+version = "1.1.1"
 description = "Return rate model: how auto leases end (return, payoff, default or loss)"
 requires-python = ">=3.11"
 dependencies = [
-    "uvpm @ git+https://github.com/yuyaogawa9/uvpm@9c7d546d35761493444c3cb4851b6e98eb37e98a",
+    "uvpm @ git+https://github.com/yuyaogawa9/uvpm@3560cc46179e8520a90012a7508aec6de3fe5f13",
     "duckdb>=0.10",
     "joblib>=1.3",
     "lightgbm>=4.0",

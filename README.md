@@ -61,11 +61,11 @@ the 36 months before. Averages over the 8 dates since January 2022:
 | | 12 months ahead | | 36 months ahead | |
 |---|---|---|---|---|
 | | Model | Table | Model | Table |
-| Miss in the overall share returned, points | **1.3** | 4.7 | **2.5** | 9.0 |
+| Miss in the overall share returned, points | **1.4** | 4.7 | **2.8** | 9.0 |
 | Ranking returns, AUC | **0.90** | 0.88 | **0.84** | 0.82 |
 | Ranking defaults, AUC | **0.76** | 0.62 | **0.79** | 0.68 |
 
-**Including 2020-21, the 36-month miss is 11.3 points** (table: 16.0). Nothing here foresaw the 2021
+**Including 2020-21, the 36-month miss is 11.8 points** (table: 15.9). Nothing here foresaw the 2021
 price boom: from January 2021 the model forecast 48% returned and 11% were. Most of that error came
 from the market value forecast, not from customer behavior.
 
@@ -78,9 +78,9 @@ nothing unless the model beats the table on all of these measures.
   low. If so, the true return rate at a given severity is higher than shown.
 - **The return table assumes behavior goes back to its 2017-26 average.** This was the most accurate
   choice in testing, but matters for Toyota: at zero severity the table says 23% for a new 36-month
-  lease, against 5% today. Toyota returns were over-forecast (5.9% against 2.7%).
-- **Nissan is the reverse:** 25% for a new lease against 50% today, and returns were under-forecast
-  (17% against 20%).
+  lease, against 5% today. Toyota returns were over-forecast (6.0% against 2.7%).
+- **Nissan is the reverse:** 35% for a new lease against 50% today. Returns were slightly
+  under-forecast (19% against 20%).
 - **Electric vehicles** default more than forecast (1.5% against 0.8%), and uvpm has overvalued them.
 - **Defaults have been rising** and recent forecasts were too low: 0.6-0.7% against 0.8-1.1% over 36
   months from the 2024-25 dates.
