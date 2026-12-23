@@ -189,7 +189,6 @@ def new_lease_table(model: ReturnRateModel, leases: pd.DataFrame) -> pd.DataFram
     loss are lifetime rates before any early return or payoff. Typical recent leases are used,
     as if they started the month after the data ends.
     """
-    start = model.last_month + 1
     recent = leases[leases["originationDate"] >= TABLE_FIRST_ORIGINATION]
     rows = []
     for term in TABLE_TERMS:
@@ -199,12 +198,8 @@ def new_lease_table(model: ReturnRateModel, leases: pd.DataFrame) -> pd.DataFram
             if len(typical) < MIN_LEASES:
                 continue
             typical = typical.sample(min(TABLE_LEASES, len(typical)), random_state=RANDOM_STATE)
-            typical = typical.reset_index(drop=True).assign(start_month=start, maturity=start + term)
-            months = model.months(typical, start)
-            months = months[months["to_maturity"] >= 0]
-            survived = (1 - model.hazards(months)[["default", "loss"]]).groupby(months["lease"]).prod()
-            curve = model.return_curve(typical, start + term, TABLE_SEVERITIES)
-            rows.append({"group": group, "term": term, **curve, **(1 - survived.mean())})
+            rates = model.new_lease_rates(typical, TABLE_SEVERITIES).mean()
+            rows.append({"group": group, "term": term, **rates})
     return pd.DataFrame(rows).round(4)
 
 

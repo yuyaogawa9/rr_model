@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rr_model"
-version = "1.0.0"
+version = "1.1.0"
 description = "Return rate model: how auto leases end (return, payoff, default or loss)"
 requires-python = ">=3.11"
 dependencies = [

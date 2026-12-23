@@ -74,7 +74,8 @@ def test_still_open_falls_every_month(model, leases):
 
 
 def test_return_rate_falls_with_severity(model, leases):
-    curve = model.return_curve(leases.head(300), BEFORE + 12, np.arange(-3, 4) / 10)
+    severities = np.arange(-3, 4) / 10
+    curve = model.new_lease_rates(leases.head(300), severities)[severities].mean()
     assert curve.is_monotonic_decreasing
     assert curve.iloc[0] > 0.8 and curve.iloc[-1] < 0.2
 

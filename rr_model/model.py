@@ -17,7 +17,7 @@ Usage
 -----
     model = ReturnRateModel.load()
     model.score(leases)                       # one row per lease, from rr_model.data.load_leases()
-    model.return_curve(leases, month)         # return rate by severity at lease end
+    model.new_lease_rates(leases, severities) # rates for leases written now, one row per lease
 """
 
 import joblib
@@ -156,14 +156,23 @@ class ReturnRateModel:
         grouped = months.groupby("lease")
         return grouped[OUTCOMES].sum().assign(open=grouped["open"].last())
 
-    def return_curve(
-        self, leases: pd.DataFrame, month: int | np.ndarray, severities: np.ndarray,
-    ) -> pd.Series:
-        """Average chance that these leases, if they reach maturity in `month`, are returned."""
-        rows = add_month_features(leases.assign(month=month), self.uvpm).assign(to_maturity=0)
-        rows["age"] = rows["originalLoanTerm"]
-        return pd.Series({severity: self.return_share(rows.assign(severity=severity)).mean()
-                          for severity in severities})
+    def new_lease_rates(self, leases: pd.DataFrame, severities: np.ndarray) -> pd.DataFrame:
+        """
+        Rates for these leases as if they started the month after the data ends, one row per lease.
+
+        The columns named by severity are the chance of a return if the lease reaches maturity at
+        that severity. default and loss are lifetime chances before any early return or payoff.
+        leases: output of rr_model.data.add_lease_features().
+        """
+        start = self.last_month + 1
+        maturity = start + leases["originalLoanTerm"].astype(int)
+        leases = leases.reset_index(drop=True).assign(start_month=start, maturity=maturity.to_numpy())
+        months = self.months(leases, start)
+        months = months[months["to_maturity"] >= 0]
+        survived = (1 - self.hazards(months)[["default", "loss"]]).groupby(months["lease"]).prod()
+        at_maturity = months[months["to_maturity"] == 0].set_index("lease")
+        returned = {s: self.return_share(at_maturity.assign(severity=s)) for s in severities}
+        return pd.DataFrame(returned, index=at_maturity.index).join(1 - survived)
 
     # ── Persistence ───────────────────────────────────────────────────────────
 

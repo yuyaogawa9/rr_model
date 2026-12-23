@@ -31,13 +31,14 @@ model.score(leases)      # lifetime chance of each outcome, one row per lease
 model.forecast(leases)   # the same by month, with severity
 ```
 
-`return_rates.csv` is the return table in `lease-simulator`. To update it there, run `table` with
-`--out data/return_rates.csv` in that repo.
+`lease-simulator` runs the model live through `new_lease_rates`. To release a new model, raise
+`version` in `pyproject.toml`, commit it with the new `model.pkl`, and update the commit named in the
+simulator's `requirements.txt`.
 
 | Module | Contents |
 |---|---|
 | `rr_model/data.py` | One row per lease, how it ended, and the months it was observed |
-| `rr_model/model.py` | `ReturnRateModel`: fit, score, forecast, return_curve, save, load |
+| `rr_model/model.py` | `ReturnRateModel`: fit, score, forecast, new_lease_rates, save, load |
 | `rr_model/training.py` | Backtest, release check, and the train, score and table commands |
 | `rr_model/config.py` | Paths and settings |
 
