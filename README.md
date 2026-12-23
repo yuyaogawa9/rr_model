@@ -74,7 +74,7 @@ nothing unless the model beats the table on all of these measures.
 ## Limits
 
 - **Sale prices exist only for returned cars.** The value of bought cars is an estimate, probably too
-  low. Then the return rate at a given severity is too high for new uses of the curve.
+  low. If so, the true return rate at a given severity is higher than shown.
 - **The return table assumes behavior goes back to its 2017-26 average.** This was the most accurate
   choice in testing, but matters for Toyota: at zero severity the table says 23% for a new 36-month
   lease, against 5% today. Toyota returns were over-forecast (5.9% against 2.7%).
