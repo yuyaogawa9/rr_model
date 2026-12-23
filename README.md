@@ -9,7 +9,7 @@ The main driver is **severity**, market value / contract residual - 1, with the 
 
 ## Use it
 
-The trained model comes with the package. This repo is private, so installing needs GitHub access.
+The trained model comes with the package.
 
 ```bash
 pip install -e ".[dev]"
